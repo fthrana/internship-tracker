@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<div class="auth-container" style="max-width:600px">
+  <h1>➕ Add New Internship</h1>
+  <form action="/admin/add-internship" method="POST">
+    <input type="text" name="title" placeholder="Internship Title" required>
+    
+    <select name="company" required style="width:100%;padding:12px;margin-bottom:15px;border:1px solid #ddd;border-radius:5px;font-size:1rem">
+      <option value="">-- Select Company --</option>
+      <% companies.forEach(c => { %>
+        <option value="<%= c._id %>"><%= c.name %></option>
+      <% }) %>
+    </select>
+
+    <textarea name="description" placeholder="Description" rows="3"
+      style="width:100%;padding:12px;margin-bottom:15px;border:1px solid #ddd;border-radius:5px;font-size:1rem"></textarea>
+    
+    <input type="text" name="location" placeholder="Location">
+    <input type="text" name="duration" placeholder="Duration (e.g. 3 months)">
+    <input type="text" name="stipend" placeholder="Stipend (e.g. ₹15,000/month)">
+    <input type="date" name="deadline">
+
+    <p><strong>Select Skills:</strong></p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:15px">
+      <% skills.forEach(s => { %>
+        <label style="display:flex;align-items:center;gap:5px">
+          <input type="checkbox" name="skills" value="<%= s._id %>">
+          <%= s.name %>
+        </label>
+      <% }) %>
+    </div>
+
+    <button type="submit" class="btn-primary">Add Internship</button>
+    <a href="/admin" style="margin-left:10px">Cancel</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

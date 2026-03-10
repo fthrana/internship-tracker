@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<div class="auth-container">
+  <h1>🏢 Add New Company</h1>
+  <form action="/admin/add-company" method="POST">
+    <input type="text" name="name" placeholder="Company Name" required>
+    <input type="text" name="industry" placeholder="Industry (e.g. Tech, Finance)">
+    <input type="url" name="website" placeholder="Website (e.g. https://google.com)">
+    <input type="text" name="location" placeholder="Location">
+    <textarea name="description" placeholder="Company Description" rows="3"
+      style="width:100%;padding:12px;margin-bottom:15px;border:1px solid #ddd;border-radius:5px;font-size:1rem"></textarea>
+    <button type="submit" class="btn-primary">Add Company</button>
+    <a href="/admin" style="margin-left:10px">Cancel</a>
+  </form>
+</div>
+<%- include('../partials/footer') %>

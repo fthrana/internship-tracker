@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<div class="hero">
+  <h1>Find Your Perfect Internship</h1>
+  <p>Track, apply, and manage all your internship opportunities in one place.</p>
+  <a href="/internships" class="btn-primary">Browse Internships</a>
+</div>
+
+<section class="featured">
+  <h2>Featured Internships</h2>
+  <div class="cards-grid">
+    <% internships.forEach(i => { %>
+    <div class="card">
+      <h3><%= i.title %></h3>
+      <p class="company"><%= i.company ? i.company.name : 'N/A' %></p>
+      <p>📍 <%= i.location %> | ⏳ <%= i.duration %></p>
+      <p>💰 <%= i.stipend %></p>
+      <p class="deadline">Deadline: <%= i.deadline ? new Date(i.deadline).toDateString() : 'Open' %></p>
+      <a href="/internships/<%= i._id %>" class="btn-secondary">View Details</a>
+    </div>
+    <% }) %>
+  </div>
+</section>
+<%- include('partials/footer') %>

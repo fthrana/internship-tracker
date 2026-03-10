@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internship Tracker</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="logo">🎓 InternTrack</a>
+  <div class="nav-links">
+    <a href="/internships">Browse Internships</a>
+    <% if (user) { %>
+      <a href="/applications/my">My Applications</a>
+      <% if (user.isAdmin) { %>
+        <a href="/admin" style="color:#f39c12">⚙️ Admin</a>
+      <% } %>
+      <a href="/auth/logout">Logout (<%= user.name %>)</a>
+    <% } else { %>
+      <a href="/auth/login">Login</a>
+      <a href="/auth/register">Register</a>
+    <% } %>
+  </div>
+</nav>

@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<div class="container">
+  <h1>All Internships</h1>
+  <div class="cards-grid">
+    <% internships.forEach(i => { %>
+    <div class="card">
+      <h3><%= i.title %></h3>
+      <p class="company"><%= i.company ? i.company.name : '' %></p>
+      <p>📍 <%= i.location %> | ⏳ <%= i.duration %></p>
+      <p>💰 <%= i.stipend %></p>
+      <div class="skills">
+        <% if(i.skills) i.skills.forEach(s => { %>
+          <span class="skill-tag"><%= s.name %></span>
+        <% }) %>
+      </div>
+      <a href="/internships/<%= i._id %>" class="btn-secondary">View & Apply</a>
+    </div>
+    <% }) %>
+  </div>
+</div>
+<%- include('../partials/footer') %>

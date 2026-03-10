@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<div class="container">
+  <h1>My Applications</h1>
+  <% if (apps.length === 0) { %>
+    <p>You haven't applied to any internships yet. <a href="/internships">Browse now</a></p>
+  <% } %>
+  <table class="app-table">
+    <thead>
+      <tr>
+        <th>Internship</th>
+        <th>Company</th>
+        <th>Applied On</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% apps.forEach(a => { %>
+      <tr>
+        <td><%= a.internship?.title %></td>
+        <td><%= a.internship?.company?.name %></td>
+        <td><%= new Date(a.appliedAt).toDateString() %></td>
+        <td><span class="status-badge <%= a.status.replace(' ','-').toLowerCase() %>"><%= a.status %></span></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

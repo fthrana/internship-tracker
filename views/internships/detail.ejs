@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<div class="container detail-page">
+  <h1><%= internship.title %></h1>
+  <h2><%= internship.company ? internship.company.name : '' %></h2>
+  <p>🌐 <a href="<%= internship.company?.website %>"><%= internship.company?.website %></a></p>
+  <p>📍 Location: <%= internship.location %></p>
+  <p>⏳ Duration: <%= internship.duration %></p>
+  <p>💰 Stipend: <%= internship.stipend %></p>
+  <p>📅 Deadline: <%= internship.deadline ? new Date(internship.deadline).toDateString() : 'Open' %></p>
+  <p><%= internship.description %></p>
+  <h3>Required Skills:</h3>
+  <div class="skills">
+    <% internship.skills.forEach(s => { %>
+      <span class="skill-tag"><%= s.name %></span>
+    <% }) %>
+  </div>
+  <% if (user) { %>
+    <form action="/applications/apply/<%= internship._id %>" method="POST">
+      <button type="submit" class="btn-primary">Apply Now</button>
+    </form>
+  <% } else { %>
+    <a href="/auth/login" class="btn-primary">Login to Apply</a>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>
